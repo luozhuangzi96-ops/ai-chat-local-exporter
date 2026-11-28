@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Local Exporter for ChatGPT, Claude &amp; Gemini | LuoTools</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #16231d;
+      background: #f8faf9;
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8e5;
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-top: 0;
+      color: #0f6e52;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 28px;
+      color: #13221c;
+    }
+    .meta {
+      font-size: 13px;
+      color: #5a6d65;
+      margin-bottom: 24px;
+    }
+    .callout {
+      background: #e6f4ee;
+      border-left: 4px solid #0f6e52;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-weight: 500;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    a {
+      color: #0f6e52;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8e5;
+      font-size: 13px;
+      color: #5a6d65;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>Extension:</strong> Local Exporter for ChatGPT, Claude &amp; Gemini<br />
+      <strong>Publisher:</strong> LuoTools<br />
+      <strong>Effective Date:</strong> November 27, 2026
+    </p>
+
+    <div class="callout">
+      The extension processes and exports chats on your device. LuoTools does not receive your conversations or use the extension to track your browsing.
+    </div>
+
+    <h2>1. What LuoTools Receives</h2>
+    <p>
+      The extension does not send chat content, personal information, browsing history, or diagnostic data to LuoTools or other services. It does not access your authentication credentials or use advertising or analytics. If you contact us directly, we receive your email address and the information you choose to include, which we use to respond to you.
+    </p>
+
+    <h2>2. How Your Chat Content Is Processed</h2>
+    <ul>
+      <li>When you open the extension on a supported site (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, or <code>gemini.google.com</code>), it reads the messages currently available in that tab to show a preview and prepare your export.</li>
+      <li>The extension processes the messages, chat title, page URL, and export time locally. Depending on the format and settings, the export can include the chat title, page URL, and export time.</li>
+      <li>At your request, it saves a file to your device, copies Markdown to your clipboard, or opens a local print view for saving as PDF. You control where you keep or share the resulting content.</li>
+    </ul>
+
+    <h2>3. Local Preferences Storage</h2>
+    <p>
+      The extension uses Chrome's built-in <code>chrome.storage.local</code> API solely to remember your export preferences (such as your last selected file format and whether to include metadata headers or message numbers). This preference data stays on your device.
+    </p>
+    <p>
+      For PDF, the extension briefly holds the export in Chrome's session memory to pass it to the local print view. The temporary copy is cleared when the print view loads or the browser session ends.
+    </p>
+
+    <h2>4. Permissions Explanation</h2>
+    <ul>
+      <li><strong>activeTab</strong>: Used only when you click the extension icon to communicate with the currently open AI chat tab.</li>
+      <li><strong>storage</strong>: Saves local export preferences and passes the export to the print view using temporary browser session memory.</li>
+      <li><strong>Site access (ChatGPT, Claude, Gemini only)</strong>: Allows the extension to read messages from the supported chat page when you open the extension. The four supported domains are listed above.</li>
+    </ul>
+
+    <h2>5. Third-Party Affiliations</h2>
+    <p>
+      LuoTools is an independent software publisher. Local Exporter for ChatGPT, Claude &amp; Gemini is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or Google.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      If future updates change how the extension handles data, this page will be updated with a new effective date prior to release.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have questions about this privacy policy or the extension, contact LuoTools at
+      <a href="mailto:luozhuangzi96@gmail.com">luozhuangzi96@gmail.com</a>.
+    </p>
+
+    <footer>
+      &copy; 2026 LuoTools. <a href="index.html">Back to Extension Home</a>
+    </footer>
+  </main>
+</body>
+</html>
