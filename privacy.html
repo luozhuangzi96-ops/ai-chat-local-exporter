@@ -65,55 +65,49 @@
     <p class="meta">
       <strong>Extension:</strong> Local Exporter for ChatGPT, Claude &amp; Gemini<br />
       <strong>Publisher:</strong> LuoTools<br />
-      <strong>Effective Date:</strong> November 27, 2026
+      <strong>Effective Date:</strong> December 1, 2026
     </p>
 
     <div class="callout">
-      The extension processes and exports chats on your device. LuoTools does not receive your conversations or use the extension to track your browsing.
+      Chat extraction and file generation happen locally in your Chrome browser. Chat content is not uploaded to LuoTools, Cloudflare, or Stripe by this extension. Optional Pro licensing and checkout use network services described below.
     </div>
 
-    <h2>1. What LuoTools Receives</h2>
-    <p>
-      The extension does not send chat content, personal information, browsing history, or diagnostic data to LuoTools or other services. It does not access your authentication credentials or use advertising or analytics. If you contact us directly, we receive your email address and the information you choose to include, which we use to respond to you.
-    </p>
+    <h2>1. Chat Content</h2>
+    <p>When you request an export on a supported ChatGPT, Claude, or Google Gemini page, the extension reads conversation content from that page to format the messages you select. Exported chat files are saved to your device, copied to your clipboard at your request, or opened in a local browser print view. No conversation text is included in the license verification requests.</p>
 
-    <h2>2. How Your Chat Content Is Processed</h2>
+    <h2>2. Free and Pro Features</h2>
+    <p>Markdown and TXT exports, Markdown copying, and message selection are free. PDF print view, standalone HTML, and structured JSON exports require an optional Pro lifetime license priced at $9.99 USD, paid once. Other currency prices and any applicable taxes appear at checkout. The free extension features require no LuoTools account and do not contact the licensing service unless a saved Pro key is present or you request activation.</p>
+
+    <h2>3. License Verification</h2>
+    <p>When you activate a key, the extension sends your <code>licenseKey</code> and <code>productId</code> (<code>chat_exporter</code>) by HTTPS to <code>https://luotools-license-worker.luozhuangzi96.workers.dev/verify</code>. A previously saved active key is sent to the same service again when you open the extension popup. The response is used to enable Pro features or reject inactive, missing, or mismatched keys.</p>
+    <p>The extension does not include chat text, chat page URLs, or export files in these requests. Cloudflare hosts the license service and may process technical request information, such as an IP address, to deliver and protect the service. License verification therefore is not an offline-only or zero-network feature.</p>
+
+    <h2>4. Local Storage</h2>
+    <p>The extension uses <code>chrome.storage.local</code> for your preferred export format and formatting toggles. If you activate Pro, it also saves the license key, activation status, and verification time under <code>lt_pro_chat_exporter</code> on your device. A previously verified key remains available during a network error. A server response showing that a saved key is inactive or missing removes the saved activation.</p>
+    <p>Chrome's extension-management controls can remove the extension and its local data. Removing local data does not delete purchase or license records held by the checkout and licensing services.</p>
+
+    <h2>5. Optional Purchases and Service Providers</h2>
+    <p>The Buy License button opens the LuoTools checkout page in a browser tab. Cloudflare hosts this page and our licensing backend. Payment details that you enter in Stripe Checkout are handled by Stripe; the extension itself does not read or store full card numbers.</p>
+    <p>To fulfill an order and manage its license, the LuoTools backend can receive and store order information from Stripe, including your email address, country, product, transaction/session identifiers, amount, currency, tax/refund amounts, payment mode, license status, and issue time. These order records are separate from your locally processed chat content. If license delivery email is enabled, the email address and license/order details are sent to the configured email provider, Resend, for that delivery.</p>
+    <p>Cloudflare, Stripe, and any enabled email provider process data under their respective policies. The extension contains no analytics scripts and does not send chat content to these providers. Contact us with questions about purchase or license records; local uninstall alone does not erase backend records.</p>
     <ul>
-      <li>When you open the extension on a supported site (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, or <code>gemini.google.com</code>), it reads the messages currently available in that tab to show a preview and prepare your export.</li>
-      <li>The extension processes the messages, chat title, page URL, and export time locally. Depending on the format and settings, the export can include the chat title, page URL, and export time.</li>
-      <li>At your request, it saves a file to your device, copies Markdown to your clipboard, or opens a local print view for saving as PDF. You control where you keep or share the resulting content.</li>
+      <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></li>
+      <li><a href="https://stripe.com/privacy">Stripe Privacy Policy</a></li>
+      <li><a href="https://resend.com/legal/privacy-policy">Resend Privacy Policy</a></li>
     </ul>
 
-    <h2>3. Local Preferences Storage</h2>
-    <p>
-      The extension uses Chrome's built-in <code>chrome.storage.local</code> API solely to remember your export preferences (such as your last selected file format and whether to include metadata headers or message numbers). This preference data stays on your device.
-    </p>
-    <p>
-      For PDF, the extension briefly holds the export in Chrome's session memory to pass it to the local print view. The temporary copy is cleared when the print view loads or the browser session ends.
-    </p>
-
-    <h2>4. Permissions Explanation</h2>
+    <h2>6. Permissions</h2>
     <ul>
-      <li><strong>activeTab</strong>: Used only when you click the extension icon to communicate with the currently open AI chat tab.</li>
-      <li><strong>storage</strong>: Saves local export preferences and passes the export to the print view using temporary browser session memory.</li>
-      <li><strong>Site access (ChatGPT, Claude, Gemini only)</strong>: Allows the extension to read messages from the supported chat page when you open the extension. The four supported domains are listed above.</li>
+      <li><strong>activeTab</strong>: Used to communicate with the current supported AI chat tab when you use the extension.</li>
+      <li><strong>storage</strong>: Saves export preferences and Pro activation information locally.</li>
+      <li><strong>Content-script access</strong>: Limited to <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, and <code>gemini.google.com</code> to extract conversation content for your requested export.</li>
     </ul>
 
-    <h2>5. Third-Party Affiliations</h2>
-    <p>
-      LuoTools is an independent software publisher. Local Exporter for ChatGPT, Claude &amp; Gemini is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or Google.
-    </p>
+    <h2>7. Affiliations and Policy Changes</h2>
+    <p>LuoTools is an independent publisher and is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or Google. We will update this policy when extension data handling changes.</p>
 
-    <h2>6. Changes to This Policy</h2>
-    <p>
-      If future updates change how the extension handles data, this page will be updated with a new effective date prior to release.
-    </p>
-
-    <h2>7. Contact</h2>
-    <p>
-      If you have questions about this privacy policy or the extension, contact LuoTools at
-      <a href="mailto:luozhuangzi96@gmail.com">luozhuangzi96@gmail.com</a>.
-    </p>
+    <h2>8. Contact</h2>
+    <p>Questions about this extension or its licensing data can be sent to <a href="mailto:luozhuangzi96@gmail.com">luozhuangzi96@gmail.com</a>. Include your product name and relevant order reference when available; do not send chat content or card details.</p>
 
     <footer>
       &copy; 2026 LuoTools. <a href="index.html">Back to Extension Home</a>
